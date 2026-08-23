@@ -1,5 +1,5 @@
-// coverage:ignore-file
 // GENERATED CODE - DO NOT MODIFY BY HAND
+// coverage:ignore-file
 // ignore_for_file: type=lint
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
@@ -9,89 +9,68 @@ part of 'engagement.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// dart format off
 T _$identity<T>(T value) => value;
-
-final _privateConstructorUsedError = UnsupportedError(
-    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models');
 
 /// @nodoc
 mixin _$Engagement {
   /// View count.
-  int get viewCount => throw _privateConstructorUsedError;
+  int get viewCount;
 
   /// Like count.
-  int? get likeCount => throw _privateConstructorUsedError;
+  int? get likeCount;
 
   /// Dislike count.
-  int? get dislikeCount => throw _privateConstructorUsedError;
+  int? get dislikeCount;
 
-  @JsonKey(ignore: true)
-  $EngagementCopyWith<Engagement> get copyWith =>
-      throw _privateConstructorUsedError;
-}
-
-/// @nodoc
-abstract class $EngagementCopyWith<$Res> {
-  factory $EngagementCopyWith(
-          Engagement value, $Res Function(Engagement) then) =
-      _$EngagementCopyWithImpl<$Res, Engagement>;
-  @useResult
-  $Res call({int viewCount, int? likeCount, int? dislikeCount});
-}
-
-/// @nodoc
-class _$EngagementCopyWithImpl<$Res, $Val extends Engagement>
-    implements $EngagementCopyWith<$Res> {
-  _$EngagementCopyWithImpl(this._value, this._then);
-
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
-
+  /// Create a copy of Engagement
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
   @pragma('vm:prefer-inline')
+  $EngagementCopyWith<Engagement> get copyWith =>
+      _$EngagementCopyWithImpl<Engagement>(this as Engagement, _$identity);
+
   @override
-  $Res call({
-    Object? viewCount = null,
-    Object? likeCount = freezed,
-    Object? dislikeCount = freezed,
-  }) {
-    return _then(_value.copyWith(
-      viewCount: null == viewCount
-          ? _value.viewCount
-          : viewCount // ignore: cast_nullable_to_non_nullable
-              as int,
-      likeCount: freezed == likeCount
-          ? _value.likeCount
-          : likeCount // ignore: cast_nullable_to_non_nullable
-              as int?,
-      dislikeCount: freezed == dislikeCount
-          ? _value.dislikeCount
-          : dislikeCount // ignore: cast_nullable_to_non_nullable
-              as int?,
-    ) as $Val);
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is Engagement &&
+            (identical(other.viewCount, viewCount) ||
+                other.viewCount == viewCount) &&
+            (identical(other.likeCount, likeCount) ||
+                other.likeCount == likeCount) &&
+            (identical(other.dislikeCount, dislikeCount) ||
+                other.dislikeCount == dislikeCount));
+  }
+
+  @override
+  int get hashCode =>
+      Object.hash(runtimeType, viewCount, likeCount, dislikeCount);
+
+  @override
+  String toString() {
+    return 'Engagement(viewCount: $viewCount, likeCount: $likeCount, dislikeCount: $dislikeCount)';
   }
 }
 
 /// @nodoc
-abstract class _$$EngagementImplCopyWith<$Res>
-    implements $EngagementCopyWith<$Res> {
-  factory _$$EngagementImplCopyWith(
-          _$EngagementImpl value, $Res Function(_$EngagementImpl) then) =
-      __$$EngagementImplCopyWithImpl<$Res>;
-  @override
+abstract mixin class $EngagementCopyWith<$Res> {
+  factory $EngagementCopyWith(
+          Engagement value, $Res Function(Engagement) _then) =
+      _$EngagementCopyWithImpl;
   @useResult
   $Res call({int viewCount, int? likeCount, int? dislikeCount});
 }
 
 /// @nodoc
-class __$$EngagementImplCopyWithImpl<$Res>
-    extends _$EngagementCopyWithImpl<$Res, _$EngagementImpl>
-    implements _$$EngagementImplCopyWith<$Res> {
-  __$$EngagementImplCopyWithImpl(
-      _$EngagementImpl _value, $Res Function(_$EngagementImpl) _then)
-      : super(_value, _then);
+class _$EngagementCopyWithImpl<$Res> implements $EngagementCopyWith<$Res> {
+  _$EngagementCopyWithImpl(this._self, this._then);
 
+  final Engagement _self;
+  final $Res Function(Engagement) _then;
+
+  /// Create a copy of Engagement
+  /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
   $Res call({
@@ -99,27 +78,186 @@ class __$$EngagementImplCopyWithImpl<$Res>
     Object? likeCount = freezed,
     Object? dislikeCount = freezed,
   }) {
-    return _then(_$EngagementImpl(
-      null == viewCount
-          ? _value.viewCount
+    return _then(_self.copyWith(
+      viewCount: null == viewCount
+          ? _self.viewCount
           : viewCount // ignore: cast_nullable_to_non_nullable
               as int,
-      freezed == likeCount
-          ? _value.likeCount
+      likeCount: freezed == likeCount
+          ? _self.likeCount
           : likeCount // ignore: cast_nullable_to_non_nullable
               as int?,
-      freezed == dislikeCount
-          ? _value.dislikeCount
+      dislikeCount: freezed == dislikeCount
+          ? _self.dislikeCount
           : dislikeCount // ignore: cast_nullable_to_non_nullable
               as int?,
     ));
   }
 }
 
+/// Adds pattern-matching-related methods to [Engagement].
+extension EngagementPatterns on Engagement {
+  /// A variant of `map` that fallback to returning `orElse`.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case _:
+  ///     return orElse();
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>(
+    TResult Function(_Engagement value)? $default, {
+    required TResult orElse(),
+  }) {
+    final _that = this;
+    switch (_that) {
+      case _Engagement() when $default != null:
+        return $default(_that);
+      case _:
+        return orElse();
+    }
+  }
+
+  /// A `switch`-like method, using callbacks.
+  ///
+  /// Callbacks receives the raw object, upcasted.
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case final Subclass2 value:
+  ///     return ...;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>(
+    TResult Function(_Engagement value) $default,
+  ) {
+    final _that = this;
+    switch (_that) {
+      case _Engagement():
+        return $default(_that);
+      case _:
+        throw StateError('Unexpected subclass');
+    }
+  }
+
+  /// A variant of `map` that fallback to returning `null`.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case _:
+  ///     return null;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>(
+    TResult? Function(_Engagement value)? $default,
+  ) {
+    final _that = this;
+    switch (_that) {
+      case _Engagement() when $default != null:
+        return $default(_that);
+      case _:
+        return null;
+    }
+  }
+
+  /// A variant of `when` that fallback to an `orElse` callback.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case _:
+  ///     return orElse();
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>(
+    TResult Function(int viewCount, int? likeCount, int? dislikeCount)?
+        $default, {
+    required TResult orElse(),
+  }) {
+    final _that = this;
+    switch (_that) {
+      case _Engagement() when $default != null:
+        return $default(_that.viewCount, _that.likeCount, _that.dislikeCount);
+      case _:
+        return orElse();
+    }
+  }
+
+  /// A `switch`-like method, using callbacks.
+  ///
+  /// As opposed to `map`, this offers destructuring.
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case Subclass2(:final field2):
+  ///     return ...;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>(
+    TResult Function(int viewCount, int? likeCount, int? dislikeCount) $default,
+  ) {
+    final _that = this;
+    switch (_that) {
+      case _Engagement():
+        return $default(_that.viewCount, _that.likeCount, _that.dislikeCount);
+      case _:
+        throw StateError('Unexpected subclass');
+    }
+  }
+
+  /// A variant of `when` that fallback to returning `null`
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case _:
+  ///     return null;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>(
+    TResult? Function(int viewCount, int? likeCount, int? dislikeCount)?
+        $default,
+  ) {
+    final _that = this;
+    switch (_that) {
+      case _Engagement() when $default != null:
+        return $default(_that.viewCount, _that.likeCount, _that.dislikeCount);
+      case _:
+        return null;
+    }
+  }
+}
+
 /// @nodoc
 
-class _$EngagementImpl extends _Engagement {
-  const _$EngagementImpl(this.viewCount, this.likeCount, this.dislikeCount)
+class _Engagement extends Engagement {
+  const _Engagement(this.viewCount, this.likeCount, this.dislikeCount)
       : super._();
 
   /// View count.
@@ -134,16 +272,19 @@ class _$EngagementImpl extends _Engagement {
   @override
   final int? dislikeCount;
 
+  /// Create a copy of Engagement
+  /// with the given fields replaced by the non-null parameter values.
   @override
-  String toString() {
-    return 'Engagement(viewCount: $viewCount, likeCount: $likeCount, dislikeCount: $dislikeCount)';
-  }
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @pragma('vm:prefer-inline')
+  _$EngagementCopyWith<_Engagement> get copyWith =>
+      __$EngagementCopyWithImpl<_Engagement>(this, _$identity);
 
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
-            other is _$EngagementImpl &&
+            other is _Engagement &&
             (identical(other.viewCount, viewCount) ||
                 other.viewCount == viewCount) &&
             (identical(other.likeCount, likeCount) ||
@@ -156,33 +297,54 @@ class _$EngagementImpl extends _Engagement {
   int get hashCode =>
       Object.hash(runtimeType, viewCount, likeCount, dislikeCount);
 
-  @JsonKey(ignore: true)
+  @override
+  String toString() {
+    return 'Engagement(viewCount: $viewCount, likeCount: $likeCount, dislikeCount: $dislikeCount)';
+  }
+}
+
+/// @nodoc
+abstract mixin class _$EngagementCopyWith<$Res>
+    implements $EngagementCopyWith<$Res> {
+  factory _$EngagementCopyWith(
+          _Engagement value, $Res Function(_Engagement) _then) =
+      __$EngagementCopyWithImpl;
+  @override
+  @useResult
+  $Res call({int viewCount, int? likeCount, int? dislikeCount});
+}
+
+/// @nodoc
+class __$EngagementCopyWithImpl<$Res> implements _$EngagementCopyWith<$Res> {
+  __$EngagementCopyWithImpl(this._self, this._then);
+
+  final _Engagement _self;
+  final $Res Function(_Engagement) _then;
+
+  /// Create a copy of Engagement
+  /// with the given fields replaced by the non-null parameter values.
   @override
   @pragma('vm:prefer-inline')
-  _$$EngagementImplCopyWith<_$EngagementImpl> get copyWith =>
-      __$$EngagementImplCopyWithImpl<_$EngagementImpl>(this, _$identity);
+  $Res call({
+    Object? viewCount = null,
+    Object? likeCount = freezed,
+    Object? dislikeCount = freezed,
+  }) {
+    return _then(_Engagement(
+      null == viewCount
+          ? _self.viewCount
+          : viewCount // ignore: cast_nullable_to_non_nullable
+              as int,
+      freezed == likeCount
+          ? _self.likeCount
+          : likeCount // ignore: cast_nullable_to_non_nullable
+              as int?,
+      freezed == dislikeCount
+          ? _self.dislikeCount
+          : dislikeCount // ignore: cast_nullable_to_non_nullable
+              as int?,
+    ));
+  }
 }
 
-abstract class _Engagement extends Engagement {
-  const factory _Engagement(
-          final int viewCount, final int? likeCount, final int? dislikeCount) =
-      _$EngagementImpl;
-  const _Engagement._() : super._();
-
-  @override
-
-  /// View count.
-  int get viewCount;
-  @override
-
-  /// Like count.
-  int? get likeCount;
-  @override
-
-  /// Dislike count.
-  int? get dislikeCount;
-  @override
-  @JsonKey(ignore: true)
-  _$$EngagementImplCopyWith<_$EngagementImpl> get copyWith =>
-      throw _privateConstructorUsedError;
-}
+// dart format on

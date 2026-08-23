@@ -1,5 +1,5 @@
-// coverage:ignore-file
 // GENERATED CODE - DO NOT MODIFY BY HAND
+// coverage:ignore-file
 // ignore_for_file: type=lint
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
@@ -9,147 +9,302 @@ part of 'stream_container.dart';
 // FreezedGenerator
 // **************************************************************************
 
+// dart format off
 T _$identity<T>(T value) => value;
-
-final _privateConstructorUsedError = UnsupportedError(
-    'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models');
-
-StreamContainer _$StreamContainerFromJson(Map<String, dynamic> json) {
-  return _StreamContainer.fromJson(json);
-}
 
 /// @nodoc
 mixin _$StreamContainer {
   /// Container name.
   /// Can be used as file extension
-  String get name => throw _privateConstructorUsedError;
+  String get name;
 
-  Map<String, dynamic> toJson() => throw _privateConstructorUsedError;
-  @JsonKey(ignore: true)
+  /// Create a copy of StreamContainer
+  /// with the given fields replaced by the non-null parameter values.
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @pragma('vm:prefer-inline')
   $StreamContainerCopyWith<StreamContainer> get copyWith =>
-      throw _privateConstructorUsedError;
-}
+      _$StreamContainerCopyWithImpl<StreamContainer>(
+          this as StreamContainer, _$identity);
 
-/// @nodoc
-abstract class $StreamContainerCopyWith<$Res> {
-  factory $StreamContainerCopyWith(
-          StreamContainer value, $Res Function(StreamContainer) then) =
-      _$StreamContainerCopyWithImpl<$Res, StreamContainer>;
-  @useResult
-  $Res call({String name});
-}
+  /// Serializes this StreamContainer to a JSON map.
+  Map<String, dynamic> toJson();
 
-/// @nodoc
-class _$StreamContainerCopyWithImpl<$Res, $Val extends StreamContainer>
-    implements $StreamContainerCopyWith<$Res> {
-  _$StreamContainerCopyWithImpl(this._value, this._then);
-
-  // ignore: unused_field
-  final $Val _value;
-  // ignore: unused_field
-  final $Res Function($Val) _then;
-
-  @pragma('vm:prefer-inline')
   @override
-  $Res call({
-    Object? name = null,
-  }) {
-    return _then(_value.copyWith(
-      name: null == name
-          ? _value.name
-          : name // ignore: cast_nullable_to_non_nullable
-              as String,
-    ) as $Val);
+  bool operator ==(Object other) {
+    return identical(this, other) ||
+        (other.runtimeType == runtimeType &&
+            other is StreamContainer &&
+            (identical(other.name, name) || other.name == name));
   }
+
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @override
+  int get hashCode => Object.hash(runtimeType, name);
 }
 
 /// @nodoc
-abstract class _$$StreamContainerImplCopyWith<$Res>
-    implements $StreamContainerCopyWith<$Res> {
-  factory _$$StreamContainerImplCopyWith(_$StreamContainerImpl value,
-          $Res Function(_$StreamContainerImpl) then) =
-      __$$StreamContainerImplCopyWithImpl<$Res>;
-  @override
+abstract mixin class $StreamContainerCopyWith<$Res> {
+  factory $StreamContainerCopyWith(
+          StreamContainer value, $Res Function(StreamContainer) _then) =
+      _$StreamContainerCopyWithImpl;
   @useResult
   $Res call({String name});
 }
 
 /// @nodoc
-class __$$StreamContainerImplCopyWithImpl<$Res>
-    extends _$StreamContainerCopyWithImpl<$Res, _$StreamContainerImpl>
-    implements _$$StreamContainerImplCopyWith<$Res> {
-  __$$StreamContainerImplCopyWithImpl(
-      _$StreamContainerImpl _value, $Res Function(_$StreamContainerImpl) _then)
-      : super(_value, _then);
+class _$StreamContainerCopyWithImpl<$Res>
+    implements $StreamContainerCopyWith<$Res> {
+  _$StreamContainerCopyWithImpl(this._self, this._then);
 
+  final StreamContainer _self;
+  final $Res Function(StreamContainer) _then;
+
+  /// Create a copy of StreamContainer
+  /// with the given fields replaced by the non-null parameter values.
   @pragma('vm:prefer-inline')
   @override
   $Res call({
     Object? name = null,
   }) {
-    return _then(_$StreamContainerImpl(
-      null == name
-          ? _value.name
+    return _then(_self.copyWith(
+      name: null == name
+          ? _self.name
           : name // ignore: cast_nullable_to_non_nullable
               as String,
     ));
   }
 }
 
+/// Adds pattern-matching-related methods to [StreamContainer].
+extension StreamContainerPatterns on StreamContainer {
+  /// A variant of `map` that fallback to returning `orElse`.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case _:
+  ///     return orElse();
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(_StreamContainer value)? _internal,
+    required TResult orElse(),
+  }) {
+    final _that = this;
+    switch (_that) {
+      case _StreamContainer() when _internal != null:
+        return _internal(_that);
+      case _:
+        return orElse();
+    }
+  }
+
+  /// A `switch`-like method, using callbacks.
+  ///
+  /// Callbacks receives the raw object, upcasted.
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case final Subclass2 value:
+  ///     return ...;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult map<TResult extends Object?>({
+    required TResult Function(_StreamContainer value) _internal,
+  }) {
+    final _that = this;
+    switch (_that) {
+      case _StreamContainer():
+        return _internal(_that);
+      case _:
+        throw StateError('Unexpected subclass');
+    }
+  }
+
+  /// A variant of `map` that fallback to returning `null`.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case final Subclass value:
+  ///     return ...;
+  ///   case _:
+  ///     return null;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult? mapOrNull<TResult extends Object?>({
+    TResult? Function(_StreamContainer value)? _internal,
+  }) {
+    final _that = this;
+    switch (_that) {
+      case _StreamContainer() when _internal != null:
+        return _internal(_that);
+      case _:
+        return null;
+    }
+  }
+
+  /// A variant of `when` that fallback to an `orElse` callback.
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case _:
+  ///     return orElse();
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult maybeWhen<TResult extends Object?>({
+    TResult Function(String name)? _internal,
+    required TResult orElse(),
+  }) {
+    final _that = this;
+    switch (_that) {
+      case _StreamContainer() when _internal != null:
+        return _internal(_that.name);
+      case _:
+        return orElse();
+    }
+  }
+
+  /// A `switch`-like method, using callbacks.
+  ///
+  /// As opposed to `map`, this offers destructuring.
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case Subclass2(:final field2):
+  ///     return ...;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult when<TResult extends Object?>({
+    required TResult Function(String name) _internal,
+  }) {
+    final _that = this;
+    switch (_that) {
+      case _StreamContainer():
+        return _internal(_that.name);
+      case _:
+        throw StateError('Unexpected subclass');
+    }
+  }
+
+  /// A variant of `when` that fallback to returning `null`
+  ///
+  /// It is equivalent to doing:
+  /// ```dart
+  /// switch (sealedClass) {
+  ///   case Subclass(:final field):
+  ///     return ...;
+  ///   case _:
+  ///     return null;
+  /// }
+  /// ```
+
+  @optionalTypeArgs
+  TResult? whenOrNull<TResult extends Object?>({
+    TResult? Function(String name)? _internal,
+  }) {
+    final _that = this;
+    switch (_that) {
+      case _StreamContainer() when _internal != null:
+        return _internal(_that.name);
+      case _:
+        return null;
+    }
+  }
+}
+
 /// @nodoc
 @JsonSerializable()
-class _$StreamContainerImpl extends _StreamContainer {
-  const _$StreamContainerImpl(this.name) : super._();
-
-  factory _$StreamContainerImpl.fromJson(Map<String, dynamic> json) =>
-      _$$StreamContainerImplFromJson(json);
+class _StreamContainer extends StreamContainer {
+  const _StreamContainer(this.name) : super._();
+  factory _StreamContainer.fromJson(Map<String, dynamic> json) =>
+      _$StreamContainerFromJson(json);
 
   /// Container name.
   /// Can be used as file extension
   @override
   final String name;
 
+  /// Create a copy of StreamContainer
+  /// with the given fields replaced by the non-null parameter values.
+  @override
+  @JsonKey(includeFromJson: false, includeToJson: false)
+  @pragma('vm:prefer-inline')
+  _$StreamContainerCopyWith<_StreamContainer> get copyWith =>
+      __$StreamContainerCopyWithImpl<_StreamContainer>(this, _$identity);
+
+  @override
+  Map<String, dynamic> toJson() {
+    return _$StreamContainerToJson(
+      this,
+    );
+  }
+
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
-            other is _$StreamContainerImpl &&
+            other is _StreamContainer &&
             (identical(other.name, name) || other.name == name));
   }
 
-  @JsonKey(ignore: true)
+  @JsonKey(includeFromJson: false, includeToJson: false)
   @override
   int get hashCode => Object.hash(runtimeType, name);
+}
 
-  @JsonKey(ignore: true)
+/// @nodoc
+abstract mixin class _$StreamContainerCopyWith<$Res>
+    implements $StreamContainerCopyWith<$Res> {
+  factory _$StreamContainerCopyWith(
+          _StreamContainer value, $Res Function(_StreamContainer) _then) =
+      __$StreamContainerCopyWithImpl;
+  @override
+  @useResult
+  $Res call({String name});
+}
+
+/// @nodoc
+class __$StreamContainerCopyWithImpl<$Res>
+    implements _$StreamContainerCopyWith<$Res> {
+  __$StreamContainerCopyWithImpl(this._self, this._then);
+
+  final _StreamContainer _self;
+  final $Res Function(_StreamContainer) _then;
+
+  /// Create a copy of StreamContainer
+  /// with the given fields replaced by the non-null parameter values.
   @override
   @pragma('vm:prefer-inline')
-  _$$StreamContainerImplCopyWith<_$StreamContainerImpl> get copyWith =>
-      __$$StreamContainerImplCopyWithImpl<_$StreamContainerImpl>(
-          this, _$identity);
-
-  @override
-  Map<String, dynamic> toJson() {
-    return _$$StreamContainerImplToJson(
-      this,
-    );
+  $Res call({
+    Object? name = null,
+  }) {
+    return _then(_StreamContainer(
+      null == name
+          ? _self.name
+          : name // ignore: cast_nullable_to_non_nullable
+              as String,
+    ));
   }
 }
 
-abstract class _StreamContainer extends StreamContainer {
-  const factory _StreamContainer(final String name) = _$StreamContainerImpl;
-  const _StreamContainer._() : super._();
-
-  factory _StreamContainer.fromJson(Map<String, dynamic> json) =
-      _$StreamContainerImpl.fromJson;
-
-  @override
-
-  /// Container name.
-  /// Can be used as file extension
-  String get name;
-  @override
-  @JsonKey(ignore: true)
-  _$$StreamContainerImplCopyWith<_$StreamContainerImpl> get copyWith =>
-      throw _privateConstructorUsedError;
-}
+// dart format on
