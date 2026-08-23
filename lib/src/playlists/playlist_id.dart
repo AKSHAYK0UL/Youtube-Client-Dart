@@ -22,12 +22,12 @@ abstract class PlaylistId with _$PlaylistId {
     if (id == null) {
       throw ArgumentError.value(idOrUrl, 'idOrUrl', 'Invalid url');
     }
-    return PlaylistId._internal(id);
+    return PlaylistId.raw(id);
   }
 
   const PlaylistId._();
 
-  const factory PlaylistId._internal(
+  const factory PlaylistId.raw(
     /// The playlist id as string.
     String value,
   ) = _PlaylistId;

@@ -13,10 +13,10 @@ abstract class ChannelId with _$ChannelId {
     if (id == null) {
       throw ArgumentError.value(value, 'value', 'Invalid channel id');
     }
-    return ChannelId._internal(id);
+    return ChannelId.raw(id);
   }
 
-  const factory ChannelId._internal(
+  const factory ChannelId.raw(
     /// ID as a string.
     String value,
   ) = _ChannelId;

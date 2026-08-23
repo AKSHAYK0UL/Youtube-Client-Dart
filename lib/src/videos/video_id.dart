@@ -25,12 +25,12 @@ abstract class VideoId with _$VideoId {
         'Invalid YouTube video ID or URL',
       );
     }
-    return VideoId._internal(id);
+    return VideoId.raw(id);
   }
 
   const VideoId._();
 
-  const factory VideoId._internal(
+  const factory VideoId.raw(
     /// ID as string.
     String value,
   ) = _VideoId;

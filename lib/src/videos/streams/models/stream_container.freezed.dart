@@ -14,43 +14,45 @@ T _$identity<T>(T value) => value;
 
 /// @nodoc
 mixin _$StreamContainer {
-  /// Container name.
-  /// Can be used as file extension
-  String get name;
 
-  /// Create a copy of StreamContainer
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @pragma('vm:prefer-inline')
-  $StreamContainerCopyWith<StreamContainer> get copyWith =>
-      _$StreamContainerCopyWithImpl<StreamContainer>(
-          this as StreamContainer, _$identity);
+/// Container name.
+/// Can be used as file extension
+ String get name;
+/// Create a copy of StreamContainer
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$StreamContainerCopyWith<StreamContainer> get copyWith => _$StreamContainerCopyWithImpl<StreamContainer>(this as StreamContainer, _$identity);
 
   /// Serializes this StreamContainer to a JSON map.
   Map<String, dynamic> toJson();
 
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is StreamContainer &&
-            (identical(other.name, name) || other.name == name));
-  }
 
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  int get hashCode => Object.hash(runtimeType, name);
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is StreamContainer&&(identical(other.name, name) || other.name == name));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => Object.hash(runtimeType,name);
+
+
+
 }
 
 /// @nodoc
-abstract mixin class $StreamContainerCopyWith<$Res> {
-  factory $StreamContainerCopyWith(
-          StreamContainer value, $Res Function(StreamContainer) _then) =
-      _$StreamContainerCopyWithImpl;
-  @useResult
-  $Res call({String name});
-}
+abstract mixin class $StreamContainerCopyWith<$Res>  {
+  factory $StreamContainerCopyWith(StreamContainer value, $Res Function(StreamContainer) _then) = _$StreamContainerCopyWithImpl;
+@useResult
+$Res call({
+ String name
+});
 
+
+
+
+}
 /// @nodoc
 class _$StreamContainerCopyWithImpl<$Res>
     implements $StreamContainerCopyWith<$Res> {
@@ -59,230 +61,195 @@ class _$StreamContainerCopyWithImpl<$Res>
   final StreamContainer _self;
   final $Res Function(StreamContainer) _then;
 
-  /// Create a copy of StreamContainer
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? name = null,
-  }) {
-    return _then(_self.copyWith(
-      name: null == name
-          ? _self.name
-          : name // ignore: cast_nullable_to_non_nullable
-              as String,
-    ));
-  }
+/// Create a copy of StreamContainer
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? name = null,}) {
+  return _then(_self.copyWith(
+name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
 }
+
+}
+
 
 /// Adds pattern-matching-related methods to [StreamContainer].
 extension StreamContainerPatterns on StreamContainer {
-  /// A variant of `map` that fallback to returning `orElse`.
-  ///
-  /// It is equivalent to doing:
-  /// ```dart
-  /// switch (sealedClass) {
-  ///   case final Subclass value:
-  ///     return ...;
-  ///   case _:
-  ///     return orElse();
-  /// }
-  /// ```
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
 
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(_StreamContainer value)? _internal,
-    required TResult orElse(),
-  }) {
-    final _that = this;
-    switch (_that) {
-      case _StreamContainer() when _internal != null:
-        return _internal(_that);
-      case _:
-        return orElse();
-    }
-  }
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( _StreamContainer value)?  raw,required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _StreamContainer() when raw != null:
+return raw(_that);case _:
+  return orElse();
 
-  /// A `switch`-like method, using callbacks.
-  ///
-  /// Callbacks receives the raw object, upcasted.
-  /// It is equivalent to doing:
-  /// ```dart
-  /// switch (sealedClass) {
-  ///   case final Subclass value:
-  ///     return ...;
-  ///   case final Subclass2 value:
-  ///     return ...;
-  /// }
-  /// ```
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
 
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(_StreamContainer value) _internal,
-  }) {
-    final _that = this;
-    switch (_that) {
-      case _StreamContainer():
-        return _internal(_that);
-      case _:
-        throw StateError('Unexpected subclass');
-    }
-  }
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( _StreamContainer value)  raw,}){
+final _that = this;
+switch (_that) {
+case _StreamContainer():
+return raw(_that);case _:
+  throw StateError('Unexpected subclass');
 
-  /// A variant of `map` that fallback to returning `null`.
-  ///
-  /// It is equivalent to doing:
-  /// ```dart
-  /// switch (sealedClass) {
-  ///   case final Subclass value:
-  ///     return ...;
-  ///   case _:
-  ///     return null;
-  /// }
-  /// ```
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
 
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(_StreamContainer value)? _internal,
-  }) {
-    final _that = this;
-    switch (_that) {
-      case _StreamContainer() when _internal != null:
-        return _internal(_that);
-      case _:
-        return null;
-    }
-  }
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( _StreamContainer value)?  raw,}){
+final _that = this;
+switch (_that) {
+case _StreamContainer() when raw != null:
+return raw(_that);case _:
+  return null;
 
-  /// A variant of `when` that fallback to an `orElse` callback.
-  ///
-  /// It is equivalent to doing:
-  /// ```dart
-  /// switch (sealedClass) {
-  ///   case Subclass(:final field):
-  ///     return ...;
-  ///   case _:
-  ///     return orElse();
-  /// }
-  /// ```
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
 
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function(String name)? _internal,
-    required TResult orElse(),
-  }) {
-    final _that = this;
-    switch (_that) {
-      case _StreamContainer() when _internal != null:
-        return _internal(_that.name);
-      case _:
-        return orElse();
-    }
-  }
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( String name)?  raw,required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _StreamContainer() when raw != null:
+return raw(_that.name);case _:
+  return orElse();
 
-  /// A `switch`-like method, using callbacks.
-  ///
-  /// As opposed to `map`, this offers destructuring.
-  /// It is equivalent to doing:
-  /// ```dart
-  /// switch (sealedClass) {
-  ///   case Subclass(:final field):
-  ///     return ...;
-  ///   case Subclass2(:final field2):
-  ///     return ...;
-  /// }
-  /// ```
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
 
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function(String name) _internal,
-  }) {
-    final _that = this;
-    switch (_that) {
-      case _StreamContainer():
-        return _internal(_that.name);
-      case _:
-        throw StateError('Unexpected subclass');
-    }
-  }
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( String name)  raw,}) {final _that = this;
+switch (_that) {
+case _StreamContainer():
+return raw(_that.name);case _:
+  throw StateError('Unexpected subclass');
 
-  /// A variant of `when` that fallback to returning `null`
-  ///
-  /// It is equivalent to doing:
-  /// ```dart
-  /// switch (sealedClass) {
-  ///   case Subclass(:final field):
-  ///     return ...;
-  ///   case _:
-  ///     return null;
-  /// }
-  /// ```
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
 
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function(String name)? _internal,
-  }) {
-    final _that = this;
-    switch (_that) {
-      case _StreamContainer() when _internal != null:
-        return _internal(_that.name);
-      case _:
-        return null;
-    }
-  }
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( String name)?  raw,}) {final _that = this;
+switch (_that) {
+case _StreamContainer() when raw != null:
+return raw(_that.name);case _:
+  return null;
+
+}
+}
+
 }
 
 /// @nodoc
 @JsonSerializable()
+
 class _StreamContainer extends StreamContainer {
-  const _StreamContainer(this.name) : super._();
-  factory _StreamContainer.fromJson(Map<String, dynamic> json) =>
-      _$StreamContainerFromJson(json);
+  const _StreamContainer(this.name): super._();
+  factory _StreamContainer.fromJson(Map<String, dynamic> json) => _$StreamContainerFromJson(json);
 
-  /// Container name.
-  /// Can be used as file extension
-  @override
-  final String name;
+/// Container name.
+/// Can be used as file extension
+@override final  String name;
 
-  /// Create a copy of StreamContainer
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @pragma('vm:prefer-inline')
-  _$StreamContainerCopyWith<_StreamContainer> get copyWith =>
-      __$StreamContainerCopyWithImpl<_StreamContainer>(this, _$identity);
+/// Create a copy of StreamContainer
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$StreamContainerCopyWith<_StreamContainer> get copyWith => __$StreamContainerCopyWithImpl<_StreamContainer>(this, _$identity);
 
-  @override
-  Map<String, dynamic> toJson() {
-    return _$StreamContainerToJson(
-      this,
-    );
-  }
+@override
+Map<String, dynamic> toJson() {
+  return _$StreamContainerToJson(this, );
+}
 
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _StreamContainer &&
-            (identical(other.name, name) || other.name == name));
-  }
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _StreamContainer&&(identical(other.name, name) || other.name == name));
+}
 
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  int get hashCode => Object.hash(runtimeType, name);
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => Object.hash(runtimeType,name);
+
+
+
 }
 
 /// @nodoc
-abstract mixin class _$StreamContainerCopyWith<$Res>
-    implements $StreamContainerCopyWith<$Res> {
-  factory _$StreamContainerCopyWith(
-          _StreamContainer value, $Res Function(_StreamContainer) _then) =
-      __$StreamContainerCopyWithImpl;
-  @override
-  @useResult
-  $Res call({String name});
-}
+abstract mixin class _$StreamContainerCopyWith<$Res> implements $StreamContainerCopyWith<$Res> {
+  factory _$StreamContainerCopyWith(_StreamContainer value, $Res Function(_StreamContainer) _then) = __$StreamContainerCopyWithImpl;
+@override @useResult
+$Res call({
+ String name
+});
 
+
+
+
+}
 /// @nodoc
 class __$StreamContainerCopyWithImpl<$Res>
     implements _$StreamContainerCopyWith<$Res> {
@@ -291,20 +258,16 @@ class __$StreamContainerCopyWithImpl<$Res>
   final _StreamContainer _self;
   final $Res Function(_StreamContainer) _then;
 
-  /// Create a copy of StreamContainer
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @pragma('vm:prefer-inline')
-  $Res call({
-    Object? name = null,
-  }) {
-    return _then(_StreamContainer(
-      null == name
-          ? _self.name
-          : name // ignore: cast_nullable_to_non_nullable
-              as String,
-    ));
-  }
+/// Create a copy of StreamContainer
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? name = null,}) {
+  return _then(_StreamContainer(
+null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
+}
+
+
 }
 
 // dart format on

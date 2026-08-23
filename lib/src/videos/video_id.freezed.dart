@@ -14,289 +14,258 @@ T _$identity<T>(T value) => value;
 
 /// @nodoc
 mixin _$VideoId {
-  /// ID as string.
-  String get value;
 
-  /// Create a copy of VideoId
-  /// with the given fields replaced by the non-null parameter values.
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @pragma('vm:prefer-inline')
-  $VideoIdCopyWith<VideoId> get copyWith =>
-      _$VideoIdCopyWithImpl<VideoId>(this as VideoId, _$identity);
+/// ID as string.
+ String get value;
+/// Create a copy of VideoId
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$VideoIdCopyWith<VideoId> get copyWith => _$VideoIdCopyWithImpl<VideoId>(this as VideoId, _$identity);
 
   /// Serializes this VideoId to a JSON map.
   Map<String, dynamic> toJson();
 
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is VideoId &&
-            (identical(other.value, value) || other.value == value));
-  }
 
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  int get hashCode => Object.hash(runtimeType, value);
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is VideoId&&(identical(other.value, value) || other.value == value));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => Object.hash(runtimeType,value);
+
+
+
 }
 
 /// @nodoc
-abstract mixin class $VideoIdCopyWith<$Res> {
-  factory $VideoIdCopyWith(VideoId value, $Res Function(VideoId) _then) =
-      _$VideoIdCopyWithImpl;
-  @useResult
-  $Res call({String value});
-}
+abstract mixin class $VideoIdCopyWith<$Res>  {
+  factory $VideoIdCopyWith(VideoId value, $Res Function(VideoId) _then) = _$VideoIdCopyWithImpl;
+@useResult
+$Res call({
+ String value
+});
 
+
+
+
+}
 /// @nodoc
-class _$VideoIdCopyWithImpl<$Res> implements $VideoIdCopyWith<$Res> {
+class _$VideoIdCopyWithImpl<$Res>
+    implements $VideoIdCopyWith<$Res> {
   _$VideoIdCopyWithImpl(this._self, this._then);
 
   final VideoId _self;
   final $Res Function(VideoId) _then;
 
-  /// Create a copy of VideoId
-  /// with the given fields replaced by the non-null parameter values.
-  @pragma('vm:prefer-inline')
-  @override
-  $Res call({
-    Object? value = null,
-  }) {
-    return _then(_self.copyWith(
-      value: null == value
-          ? _self.value
-          : value // ignore: cast_nullable_to_non_nullable
-              as String,
-    ));
-  }
+/// Create a copy of VideoId
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? value = null,}) {
+  return _then(_self.copyWith(
+value: null == value ? _self.value : value // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
 }
+
+}
+
 
 /// Adds pattern-matching-related methods to [VideoId].
 extension VideoIdPatterns on VideoId {
-  /// A variant of `map` that fallback to returning `orElse`.
-  ///
-  /// It is equivalent to doing:
-  /// ```dart
-  /// switch (sealedClass) {
-  ///   case final Subclass value:
-  ///     return ...;
-  ///   case _:
-  ///     return orElse();
-  /// }
-  /// ```
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
 
-  @optionalTypeArgs
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(_VideoId value)? _internal,
-    required TResult orElse(),
-  }) {
-    final _that = this;
-    switch (_that) {
-      case _VideoId() when _internal != null:
-        return _internal(_that);
-      case _:
-        return orElse();
-    }
-  }
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>({TResult Function( _VideoId value)?  raw,required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _VideoId() when raw != null:
+return raw(_that);case _:
+  return orElse();
 
-  /// A `switch`-like method, using callbacks.
-  ///
-  /// Callbacks receives the raw object, upcasted.
-  /// It is equivalent to doing:
-  /// ```dart
-  /// switch (sealedClass) {
-  ///   case final Subclass value:
-  ///     return ...;
-  ///   case final Subclass2 value:
-  ///     return ...;
-  /// }
-  /// ```
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
 
-  @optionalTypeArgs
-  TResult map<TResult extends Object?>({
-    required TResult Function(_VideoId value) _internal,
-  }) {
-    final _that = this;
-    switch (_that) {
-      case _VideoId():
-        return _internal(_that);
-      case _:
-        throw StateError('Unexpected subclass');
-    }
-  }
+@optionalTypeArgs TResult map<TResult extends Object?>({required TResult Function( _VideoId value)  raw,}){
+final _that = this;
+switch (_that) {
+case _VideoId():
+return raw(_that);case _:
+  throw StateError('Unexpected subclass');
 
-  /// A variant of `map` that fallback to returning `null`.
-  ///
-  /// It is equivalent to doing:
-  /// ```dart
-  /// switch (sealedClass) {
-  ///   case final Subclass value:
-  ///     return ...;
-  ///   case _:
-  ///     return null;
-  /// }
-  /// ```
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
 
-  @optionalTypeArgs
-  TResult? mapOrNull<TResult extends Object?>({
-    TResult? Function(_VideoId value)? _internal,
-  }) {
-    final _that = this;
-    switch (_that) {
-      case _VideoId() when _internal != null:
-        return _internal(_that);
-      case _:
-        return null;
-    }
-  }
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>({TResult? Function( _VideoId value)?  raw,}){
+final _that = this;
+switch (_that) {
+case _VideoId() when raw != null:
+return raw(_that);case _:
+  return null;
 
-  /// A variant of `when` that fallback to an `orElse` callback.
-  ///
-  /// It is equivalent to doing:
-  /// ```dart
-  /// switch (sealedClass) {
-  ///   case Subclass(:final field):
-  ///     return ...;
-  ///   case _:
-  ///     return orElse();
-  /// }
-  /// ```
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
 
-  @optionalTypeArgs
-  TResult maybeWhen<TResult extends Object?>({
-    TResult Function(String value)? _internal,
-    required TResult orElse(),
-  }) {
-    final _that = this;
-    switch (_that) {
-      case _VideoId() when _internal != null:
-        return _internal(_that.value);
-      case _:
-        return orElse();
-    }
-  }
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>({TResult Function( String value)?  raw,required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _VideoId() when raw != null:
+return raw(_that.value);case _:
+  return orElse();
 
-  /// A `switch`-like method, using callbacks.
-  ///
-  /// As opposed to `map`, this offers destructuring.
-  /// It is equivalent to doing:
-  /// ```dart
-  /// switch (sealedClass) {
-  ///   case Subclass(:final field):
-  ///     return ...;
-  ///   case Subclass2(:final field2):
-  ///     return ...;
-  /// }
-  /// ```
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
 
-  @optionalTypeArgs
-  TResult when<TResult extends Object?>({
-    required TResult Function(String value) _internal,
-  }) {
-    final _that = this;
-    switch (_that) {
-      case _VideoId():
-        return _internal(_that.value);
-      case _:
-        throw StateError('Unexpected subclass');
-    }
-  }
+@optionalTypeArgs TResult when<TResult extends Object?>({required TResult Function( String value)  raw,}) {final _that = this;
+switch (_that) {
+case _VideoId():
+return raw(_that.value);case _:
+  throw StateError('Unexpected subclass');
 
-  /// A variant of `when` that fallback to returning `null`
-  ///
-  /// It is equivalent to doing:
-  /// ```dart
-  /// switch (sealedClass) {
-  ///   case Subclass(:final field):
-  ///     return ...;
-  ///   case _:
-  ///     return null;
-  /// }
-  /// ```
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
 
-  @optionalTypeArgs
-  TResult? whenOrNull<TResult extends Object?>({
-    TResult? Function(String value)? _internal,
-  }) {
-    final _that = this;
-    switch (_that) {
-      case _VideoId() when _internal != null:
-        return _internal(_that.value);
-      case _:
-        return null;
-    }
-  }
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>({TResult? Function( String value)?  raw,}) {final _that = this;
+switch (_that) {
+case _VideoId() when raw != null:
+return raw(_that.value);case _:
+  return null;
+
+}
+}
+
 }
 
 /// @nodoc
 @JsonSerializable()
+
 class _VideoId extends VideoId {
-  const _VideoId(this.value) : super._();
-  factory _VideoId.fromJson(Map<String, dynamic> json) =>
-      _$VideoIdFromJson(json);
+  const _VideoId(this.value): super._();
+  factory _VideoId.fromJson(Map<String, dynamic> json) => _$VideoIdFromJson(json);
 
-  /// ID as string.
-  @override
-  final String value;
+/// ID as string.
+@override final  String value;
 
-  /// Create a copy of VideoId
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @pragma('vm:prefer-inline')
-  _$VideoIdCopyWith<_VideoId> get copyWith =>
-      __$VideoIdCopyWithImpl<_VideoId>(this, _$identity);
+/// Create a copy of VideoId
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$VideoIdCopyWith<_VideoId> get copyWith => __$VideoIdCopyWithImpl<_VideoId>(this, _$identity);
 
-  @override
-  Map<String, dynamic> toJson() {
-    return _$VideoIdToJson(
-      this,
-    );
-  }
+@override
+Map<String, dynamic> toJson() {
+  return _$VideoIdToJson(this, );
+}
 
-  @override
-  bool operator ==(Object other) {
-    return identical(this, other) ||
-        (other.runtimeType == runtimeType &&
-            other is _VideoId &&
-            (identical(other.value, value) || other.value == value));
-  }
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _VideoId&&(identical(other.value, value) || other.value == value));
+}
 
-  @JsonKey(includeFromJson: false, includeToJson: false)
-  @override
-  int get hashCode => Object.hash(runtimeType, value);
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => Object.hash(runtimeType,value);
+
+
+
 }
 
 /// @nodoc
 abstract mixin class _$VideoIdCopyWith<$Res> implements $VideoIdCopyWith<$Res> {
-  factory _$VideoIdCopyWith(_VideoId value, $Res Function(_VideoId) _then) =
-      __$VideoIdCopyWithImpl;
-  @override
-  @useResult
-  $Res call({String value});
-}
+  factory _$VideoIdCopyWith(_VideoId value, $Res Function(_VideoId) _then) = __$VideoIdCopyWithImpl;
+@override @useResult
+$Res call({
+ String value
+});
 
+
+
+
+}
 /// @nodoc
-class __$VideoIdCopyWithImpl<$Res> implements _$VideoIdCopyWith<$Res> {
+class __$VideoIdCopyWithImpl<$Res>
+    implements _$VideoIdCopyWith<$Res> {
   __$VideoIdCopyWithImpl(this._self, this._then);
 
   final _VideoId _self;
   final $Res Function(_VideoId) _then;
 
-  /// Create a copy of VideoId
-  /// with the given fields replaced by the non-null parameter values.
-  @override
-  @pragma('vm:prefer-inline')
-  $Res call({
-    Object? value = null,
-  }) {
-    return _then(_VideoId(
-      null == value
-          ? _self.value
-          : value // ignore: cast_nullable_to_non_nullable
-              as String,
-    ));
-  }
+/// Create a copy of VideoId
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? value = null,}) {
+  return _then(_VideoId(
+null == value ? _self.value : value // ignore: cast_nullable_to_non_nullable
+as String,
+  ));
+}
+
+
 }
 
 // dart format on

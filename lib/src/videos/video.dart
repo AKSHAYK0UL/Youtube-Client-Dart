@@ -62,7 +62,7 @@ abstract class Video with _$Video {
     /// Shouldn't be used in the code.
     @internal WatchPage? watchPage,
   ]) {
-    return Video._internal(
+    return Video.raw(
       /// Video ID.
       id,
 
@@ -94,7 +94,7 @@ abstract class Video with _$Video {
   }
 
   /// Initializes an instance of [Video]
-  const factory Video._internal(
+  const factory Video.raw(
     /// Video ID.
     VideoId id,
 

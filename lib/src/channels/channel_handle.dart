@@ -18,7 +18,7 @@ abstract class ChannelHandle with _$ChannelHandle {
         'Invalid ChannelHandle',
       );
     }
-    return ChannelHandle._(channelHandle);
+    return ChannelHandle.raw(channelHandle);
   }
 
   ///  Converts [obj] to a [ChannelHandle] by calling .toString on that object.
@@ -30,7 +30,7 @@ abstract class ChannelHandle with _$ChannelHandle {
     return ChannelHandle(obj.toString());
   }
 
-  const factory ChannelHandle._(
+  const factory ChannelHandle.raw(
     /// Handle as string.
     String value,
   ) = _ChannelHandle;
