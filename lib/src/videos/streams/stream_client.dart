@@ -27,6 +27,9 @@ class StreamClient {
       : _controller = StreamController(_httpClient),
         _jsChallengeSolver = jsSolver;
 
+  // Cache to avoid refetching manifests for recent videos (URLs valid for ~6 hours)
+  final Map<String, ({StreamManifest manifest, DateTime expiresAt})> _manifestCache = {};
+
   // Gets the manifest that contains information
   // about available streams in the specified video.
   //
@@ -39,9 +42,8 @@ class StreamClient {
   // Note: if using any android client youtube often prevents downloading the same stream multiple times or downloading more than one stream from the same manifest.
   // Note: that age restricted videos are no longer support due to the changes in the YouTube API.
   //
-  // If [requireWatchPage] (default: true) is set to false the watch page is not used to extract the streams (so the process can be faster) but
-  // it probably will be less reliable.
-  // If the extracted streams require signature decoding for which the watch page is required, the client will automatically fetch the watch page anyways (e.g. [YoutubeApiClient.tv]).
+  // If [requireWatchPage] (default: false) is set to false the watch page is not used to extract the streams (so the process is significantly faster)
+  // and it will automatically fallback to fetching the watch page if needed.
   //
   // If the extraction fails an exception is thrown, to diagnose the issue enable the logging from the `logging` package, and open an issue with the output.
   // For example add at the beginning of your code:
@@ -60,10 +62,18 @@ class StreamClient {
           'Use the ytClient parameter instead passing the proper [YoutubeApiClient]s')
       bool fullManifest = false,
       List<YoutubeApiClient>? ytClients,
-      bool requireWatchPage = true}) async {
+      bool requireWatchPage = false,
+      bool validateStreams = false}) async {
     assert(ytClients == null || ytClients.isNotEmpty,
         'ytClients cannot be an empty list');
-    videoId = VideoId.fromString(videoId);
+    final vid = VideoId.fromString(videoId);
+
+    // Check in-memory manifest cache first
+    final cached = _manifestCache[vid.value];
+    if (cached != null && DateTime.now().isBefore(cached.expiresAt)) {
+      return cached.manifest;
+    }
+
     final clients = ytClients ?? [YoutubeApiClient.visionos];
     if (_jsChallengeSolver != null && ytClients == null) {
       clients.add(YoutubeApiClient.safari);
@@ -89,40 +99,56 @@ class StreamClient {
 
     for (final client in clients) {
       _logger.fine(
-          'Getting stream manifest for video $videoId with client: ${client.payload['context']['client']['clientName']}');
+          'Getting stream manifest for video $vid with client: ${client.payload['context']['client']['clientName']}');
       try {
         await retry(_httpClient, () async {
-          final streams = await _getStreams(videoId,
+          final streams = await _getStreams(vid,
                   ytClient: client,
                   requireWatchPage: requireWatchPage)
               .toList();
           if (streams.isEmpty) {
             throw VideoUnavailableException(
-              'Video "$videoId" does not contain any playable streams.',
+              'Video "$vid" does not contain any playable streams.',
             );
           }
 
-          final response = await _httpClient.head(streams.first.url);
-          if (response.statusCode == 403) {
-            throw YoutubeExplodeException(
-              'Video $videoId returned 403 (stream: ${streams.first.tag})',
-            );
+          if (validateStreams) {
+            final response = await _httpClient.head(streams.first.url);
+            if (response.statusCode == 403) {
+              throw YoutubeExplodeException(
+                'Video $vid returned 403 (stream: ${streams.first.tag})',
+              );
+            }
           }
 
           uniqueStreams.addAll(streams);
         });
       } catch (e, s) {
         _logger.severe(
-            'Failed to get stream manifest for video $videoId with client: ${client.payload['context']['client']['clientName']}. Reason: $e\n',
+            'Failed to get stream manifest for video $vid with client: ${client.payload['context']['client']['clientName']}. Reason: $e\n',
             e,
             s);
         lastException = e;
       }
     }
 
+    // If fast path (requireWatchPage: false) didn't produce streams, retry with watch page
+    if (uniqueStreams.isEmpty && !requireWatchPage) {
+      _logger.info('Retrying manifest extraction for $vid with requireWatchPage: true');
+      try {
+        return await getManifest(vid,
+            fullManifest: fullManifest,
+            ytClients: ytClients,
+            requireWatchPage: true,
+            validateStreams: validateStreams);
+      } catch (_) {
+        // Continue to tv fallback if that also fails
+      }
+    }
+
     // If the user has not provided any client retry with the tv which work also in some restricted videos.
     if (uniqueStreams.isEmpty && ytClients == null) {
-      return getManifest(videoId, ytClients: [YoutubeApiClient.tv]);
+      return getManifest(vid, ytClients: [YoutubeApiClient.tv], requireWatchPage: true);
     }
     if (uniqueStreams.isEmpty) {
       if (lastException is Error && lastException.stackTrace != null) {
@@ -131,10 +157,23 @@ class StreamClient {
       }
       throw lastException ??
           VideoUnavailableException(
-              'Video "$videoId" has no available streams');
+              'Video "$vid" has no available streams');
     }
-    return StreamManifest(uniqueStreams.toList());
+
+    final manifest = StreamManifest(uniqueStreams.toList());
+
+    // Cache manifest for 4 hours
+    if (_manifestCache.length > 50) {
+      _manifestCache.remove(_manifestCache.keys.first);
+    }
+    _manifestCache[vid.value] = (
+      manifest: manifest,
+      expiresAt: DateTime.now().add(const Duration(hours: 4)),
+    );
+
+    return manifest;
   }
+
 
   // Gets the HTTP Live Stream (HLS) manifest URL
   // for the specified video (if it's a live video stream).

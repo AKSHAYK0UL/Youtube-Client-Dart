@@ -5,7 +5,15 @@ import 'package:path_provider/path_provider.dart';
 
 import 'player_source.dart';
 
+String? _cachedVisitorData;
+int _cachedVisitorDataExpiry = 0;
+
 Future<String?> getVisitorData({bool generateNew = false}) async {
+  final now = DateTime.now().millisecondsSinceEpoch;
+  if (!generateNew && _cachedVisitorData != null && now < _cachedVisitorDataExpiry) {
+    return _cachedVisitorData;
+  }
+
   final tempDir =
       Directory("${(await getTemporaryDirectory()).path}/streamTemp");
   if (!tempDir.existsSync()) {
@@ -19,17 +27,21 @@ Future<String?> getVisitorData({bool generateNew = false}) async {
       data = jsonDecode(await file.readAsString());
     } catch (e) {}
     if (data == null ||
-        DateTime.now().millisecondsSinceEpoch > (data![1] + 6 * 3600000)) {
+        now > (data![1] + 6 * 3600000)) {
       generateNew = true;
     } else {
-      return data[0];
+      _cachedVisitorData = data[0];
+      _cachedVisitorDataExpiry = data[1] + 6 * 3600000;
+      return _cachedVisitorData;
     }
   }
 
   final visitorData_ = await getVisitorDataCommon();
   if (visitorData_ != null) {
+    _cachedVisitorData = visitorData_;
+    _cachedVisitorDataExpiry = now + 6 * 3600000;
     file.writeAsString(
-        jsonEncode([visitorData_, DateTime.now().millisecondsSinceEpoch]),
+        jsonEncode([visitorData_, now]),
         flush: true);
   }
 
