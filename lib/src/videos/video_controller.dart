@@ -15,7 +15,7 @@ class VideoController {
 
   Future<PlayerResponse> getPlayerResponse(
       VideoId videoId, YoutubeApiClient client,
-      {WatchPage? watchPage}) async {
+      {WatchPage? watchPage, bool forceRefreshVisitorData = false}) async {
     Map<String, dynamic> payload = client.payload;
     assert(payload['context'] != null, 'client must contain a context');
     assert(payload['context']!['client'] != null,
@@ -24,7 +24,8 @@ class VideoController {
 
     try {
       if (payload['context']['client']['clientName'] != 'TVHTML5') {
-        visitorData = await getVisitorData();
+        visitorData =
+            await getVisitorData(generateNew: forceRefreshVisitorData);
         if (visitorData != null) {
           final clientData =
               Map<String, dynamic>.from(payload['context']['client']);

@@ -9,6 +9,8 @@ import '../../reverse_engineering/challenges/js_challenge.dart';
 import '../../reverse_engineering/heuristics.dart';
 import '../../reverse_engineering/models/stream_info_provider.dart';
 import '../../reverse_engineering/pages/watch_page.dart';
+import '../../reverse_engineering/player/player_source_dart.dart'
+    if (dart.library.ui) '../../reverse_engineering/player/player_source_flutter.dart';
 import '../../reverse_engineering/youtube_http_client.dart';
 import '../video_id.dart';
 import '../youtube_api_client.dart';
@@ -29,6 +31,16 @@ class StreamClient {
 
   // Cache to avoid refetching manifests for recent videos (URLs valid for ~6 hours)
   final Map<String, ({StreamManifest manifest, DateTime expiresAt})> _manifestCache = {};
+
+  // Clears cached stream manifests (for a single video or all videos).
+  void invalidateManifestCache([dynamic videoId]) {
+    if (videoId == null) {
+      _manifestCache.clear();
+    } else {
+      final vid = VideoId.fromString(videoId);
+      _manifestCache.remove(vid.value);
+    }
+  }
 
   // Gets the manifest that contains information
   // about available streams in the specified video.
@@ -63,15 +75,21 @@ class StreamClient {
       bool fullManifest = false,
       List<YoutubeApiClient>? ytClients,
       bool requireWatchPage = false,
-      bool validateStreams = false}) async {
+      bool validateStreams = false,
+      bool forceRefresh = false}) async {
     assert(ytClients == null || ytClients.isNotEmpty,
         'ytClients cannot be an empty list');
     final vid = VideoId.fromString(videoId);
 
     // Check in-memory manifest cache first
-    final cached = _manifestCache[vid.value];
-    if (cached != null && DateTime.now().isBefore(cached.expiresAt)) {
-      return cached.manifest;
+    if (forceRefresh) {
+      _manifestCache.remove(vid.value);
+      await clearVisitorDataCache();
+    } else {
+      final cached = _manifestCache[vid.value];
+      if (cached != null && DateTime.now().isBefore(cached.expiresAt)) {
+        return cached.manifest;
+      }
     }
 
     final clients = ytClients ?? [YoutubeApiClient.visionos];
@@ -104,7 +122,8 @@ class StreamClient {
         await retry(_httpClient, () async {
           final streams = await _getStreams(vid,
                   ytClient: client,
-                  requireWatchPage: requireWatchPage)
+                  requireWatchPage: requireWatchPage,
+                  forceRefreshVisitorData: forceRefresh)
               .toList();
           if (streams.isEmpty) {
             throw VideoUnavailableException(
@@ -113,8 +132,14 @@ class StreamClient {
           }
 
           if (validateStreams) {
-            final response = await _httpClient.head(streams.first.url);
+            final probeUrl = streams.first.url;
+            final response = await _httpClient.get(
+              probeUrl,
+              headers: const {'Range': 'bytes=0-0'},
+            );
             if (response.statusCode == 403) {
+              //  A/B visitorData bucket clear cache so caller rotates.
+              await clearVisitorDataCache();
               throw YoutubeExplodeException(
                 'Video $vid returned 403 (stream: ${streams.first.tag})',
               );
@@ -132,6 +157,26 @@ class StreamClient {
       }
     }
 
+    // If fast path didn't produce valid streams (e.g. poisoned A/B visitorData
+    // bucket returning 403 or LOGIN_REQUIRED), rotate visitorData up to 3 times
+    // with stream validation before falling back to watch page / TV.
+    if (uniqueStreams.isEmpty && !forceRefresh) {
+      for (int attempt = 1; attempt <= 3; attempt++) {
+        _logger.info(
+            'Rotating visitorData for $vid (attempt $attempt/3)');
+        try {
+          return await getManifest(vid,
+              fullManifest: fullManifest,
+              ytClients: ytClients,
+              requireWatchPage: requireWatchPage,
+              validateStreams: true,
+              forceRefresh: true);
+        } catch (e) {
+          lastException = e;
+        }
+      }
+    }
+
     // If fast path (requireWatchPage: false) didn't produce streams, retry with watch page
     if (uniqueStreams.isEmpty && !requireWatchPage) {
       _logger.info('Retrying manifest extraction for $vid with requireWatchPage: true');
@@ -140,7 +185,8 @@ class StreamClient {
             fullManifest: fullManifest,
             ytClients: ytClients,
             requireWatchPage: true,
-            validateStreams: validateStreams);
+            validateStreams: validateStreams,
+            forceRefresh: forceRefresh);
       } catch (_) {
         // Continue to tv fallback if that also fails
       }
@@ -210,23 +256,29 @@ class StreamClient {
 
   Stream<StreamInfo> _getStreams(VideoId videoId,
       {required YoutubeApiClient ytClient,
-      bool requireWatchPage = true}) async* {
+      bool requireWatchPage = true,
+      bool forceRefreshVisitorData = false}) async* {
     // Use await for instead of yield* to catch exceptions
     await for (final stream
-        in _getStream(videoId, ytClient, requireWatchPage: requireWatchPage)) {
+        in _getStream(videoId, ytClient,
+            requireWatchPage: requireWatchPage,
+            forceRefreshVisitorData: forceRefreshVisitorData)) {
       yield stream;
     }
   }
 
   Stream<StreamInfo> _getStream(VideoId videoId, YoutubeApiClient ytClient,
-      {bool requireWatchPage = true}) async* {
+      {bool requireWatchPage = true,
+      bool forceRefreshVisitorData = false}) async* {
     WatchPage? watchPage;
     if (requireWatchPage) {
       watchPage = await WatchPage.get(_httpClient, videoId.value);
     }
 
     final playerResponse = await _controller.getPlayerResponse(videoId,
-        ytClient, watchPage: watchPage);
+        ytClient,
+        watchPage: watchPage,
+        forceRefreshVisitorData: forceRefreshVisitorData);
 
     if (!playerResponse.previewVideoId.isNullOrWhiteSpace) {
       throw VideoRequiresPurchaseException.preview(

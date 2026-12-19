@@ -8,6 +8,19 @@ import 'player_source.dart';
 String? _cachedVisitorData;
 int _cachedVisitorDataExpiry = 0;
 
+Future<void> clearVisitorDataCache() async {
+  _cachedVisitorData = null;
+  _cachedVisitorDataExpiry = 0;
+  try {
+    final tempDir =
+        Directory("${(await getTemporaryDirectory()).path}/streamTemp");
+    final file = File("${tempDir.path}/visitordata.json");
+    if (await file.exists()) {
+      await file.delete();
+    }
+  } catch (_) {}
+}
+
 Future<String?> getVisitorData({bool generateNew = false}) async {
   final now = DateTime.now().millisecondsSinceEpoch;
   if (!generateNew && _cachedVisitorData != null && now < _cachedVisitorDataExpiry) {
@@ -40,7 +53,7 @@ Future<String?> getVisitorData({bool generateNew = false}) async {
   if (visitorData_ != null) {
     _cachedVisitorData = visitorData_;
     _cachedVisitorDataExpiry = now + 6 * 3600000;
-    file.writeAsString(
+    await file.writeAsString(
         jsonEncode([visitorData_, now]),
         flush: true);
   }
